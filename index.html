@@ -498,7 +498,7 @@ else{const w=S(.3,.9),th=S(.9,1.15),lf=S(1.7,3.2);
  if(f.d&&t<3.2&&Math.random()<.3)sparks(wp(L.chest,0,.33,0),3,0xffc040)}
 if(t>2.2&&f.ban){f.ban=0;ban('')}
 if(t>(f.type==2?5.2:4.6))endFight('Fatality')}
-$('bres').onclick=()=>setPause(false);$('brst').onclick=()=>start();$('bmenu').onclick=()=>toMenu();$('rrev').onclick=()=>{if(story&&phase=='end'&&chap==3){$('res').style.display='none';const fin=()=>credits(toMenu);HQP[5]&&HQSRC[5]?hqPlay(5,fin):fin();return}if(story&&phase=='end'&&(chap==0||((chap==1||chap==2)&&fx.W.ctl===0))){chap++;$('res').style.display='none';hqPlay(chap==3?4:chap,chap==2?()=>tutPlay(()=>hqPlay(3,beginChap)):beginChap)}else start()};$('rmenu').onclick=()=>toMenu();
+$('bres').onclick=()=>setPause(false);$('brst').onclick=()=>start();$('bmenu').onclick=()=>toMenu();$('rrev').onclick=()=>{if(story&&phase=='end'&&chap==3){$('res').style.display='none';const fin=()=>credits(toMenu);HQP[5]&&HQSRC[5]?hqPlay(5,fin):fin();return}if(story&&phase=='end'&&(chap==0||((chap==1||chap==2)&&(fx.W.ctl===0||fx.W.ctl===1)))){chap++;$('res').style.display='none';hqPlay(chap==3?4:chap,chap==2?()=>tutPlay(()=>hqPlay(3,beginChap)):beginChap)}else start()};$('rmenu').onclick=()=>toMenu();
 
 /* atualização */
 function upd(R,i,dt,t){
