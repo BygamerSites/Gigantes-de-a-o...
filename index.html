@@ -589,4 +589,4 @@ const SFX=(()=>{let ac=null,master=null,musicGain=null,fxGain=null,voiceGain=nul
  document.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>SFX.play('ui_click'),{passive:true}));
  SFX.music('music_menu_custom');
 })();
-</script><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="online-client.js"></script><script>document.getElementById('onlineMenuBtn')?.addEventListener('click',()=>window.GDAOnline?.open());</script></body></html>
+</script><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="online-client.js"></script><script>document.getElementById('onlineMenuBtn')?.addEventListener('click',()=>window.GDAOnline?.open());window.addEventListener('gda-online-start',e=>{if(typeof scr1==='function'&&typeof start==='function'){scr1(2);start()}});</script></body></html>
