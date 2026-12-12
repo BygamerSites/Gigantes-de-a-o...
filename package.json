@@ -1,7 +1,0 @@
-{
-  "name": "gigantes-de-aco-online",
-  "private": true,
-  "type": "module",
-  "scripts": { "start": "node server/room-server.mjs" },
-  "dependencies": { "ws": "^8.18.0" }
-}
