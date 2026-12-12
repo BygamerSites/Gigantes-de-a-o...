@@ -1,20 +1,19 @@
-# Modo online P2P — Gigantes de Aço
+# Modo online do Gigantes de Aço
 
-O navegador do host é a autoridade da partida. O serviço em `server/signaling-server.mjs` é somente um sinalizador: cria salas temporárias, gera códigos de quatro letras e troca ofertas WebRTC/ICE. Ele não recebe nem retransmite posições, golpes, vida ou estado da partida.
+O modo online usa **PeerJS/WebRTC**, seguindo a arquitetura do modo online do repositório BedWars. Não existe servidor de jogo próprio: o primeiro jogador que abre a sala é o host e mantém as conexões dos demais jogadores. O host será a autoridade para o estado da partida quando a simulação online for ativada.
 
-## Rodar o sinalizador
+## Como usar
 
-```bash
-npm install
-npm start
-```
+1. Abra o `index.html` publicado em uma página HTTPS.
+2. Clique em **Modo online**.
+3. Clique em **Sala pública**. O primeiro jogador ocupa o ID público e vira o host; os próximos entram na sala pública.
+4. Para convidar jogadores diretamente, o host pode criar uma sala privada e compartilhar o código de quatro letras. Os convidados clicam em **Entrar com código**.
+5. O host escolhe **Contra** (até quatro jogadores) ou **História cooperativa** (dois jogadores), aguarda os jogadores ficarem prontos e inicia.
 
-O serviço expõe `GET /health` e WebSocket em `/ws`, por padrão na porta `8787`. Publique-o com HTTPS/WSS e defina no site:
+## Dependência de rede
 
-```html
-<script>window.GDA_SIGNALING_URL='wss://seu-dominio/ws'</script>
-```
+A partida é P2P entre navegador e navegador, mas o PeerJS Cloud é usado para descoberta/sinalização inicial e para atravessar a conexão WebRTC. Portanto, os jogadores precisam de internet e a rede precisa permitir WSS/WebRTC. Isso não é um servidor dedicado do jogo e nenhum estado da partida é retransmitido por um backend nosso.
 
-Depois da negociação, o cliente usa `RTCDataChannel` diretamente entre os jogadores. O host abre o canal para os demais e poderá distribuir o estado autoritativo da luta. A camada atual já possui o lobby público/código, seleção de história cooperativa ou versus, limite de 2/4 jogadores, equipes, pronto e evento de início P2P. A adaptação das rotinas de combate para enviar inputs/estado pelo `gda-online-data` é a próxima etapa de gameplay.
+## Limitações atuais
 
-As salas são temporárias e ficam em memória apenas no sinalizador; reiniciá-lo encerra convites pendentes, mas não é necessário durante a partida P2P já conectada.
+O lobby, a criação/entrada de salas, a seleção do modo, o pronto e a autoridade do host já estão preparados. A próxima etapa é ligar todos os inputs e snapshots da luta à camada `GDAOnline.broadcast`, mantendo a simulação offline intacta. O ponto de integração está em `online-client.js`, nos eventos `gda-online-start` e `gda-online-data`.
