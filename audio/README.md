@@ -27,3 +27,5 @@ O arquivo principal é `index.html` e o pacote foi enviado ao repositório autor
 Os arquivos enviados pelo usuário ficam na raiz como fontes; as versões modificadas usadas pelo jogo ficam em `audio/`.
 
 As trilhas antigas foram removidas de `audio/`; os quatro arquivos convertidos pelo jogo são as versões `_custom.mp3`.
+
+- `fatal_head_steel_loud.mp3`: efeito de arrancar a cabeça, com ganho e limitador para maior presença; acionado no momento da separação visual.
