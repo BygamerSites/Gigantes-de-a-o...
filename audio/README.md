@@ -28,4 +28,4 @@ Os arquivos enviados pelo usuário ficam na raiz como fontes; as versões modifi
 
 As trilhas antigas foram removidas de `audio/`; os quatro arquivos convertidos pelo jogo são as versões `_custom.mp3`.
 
-- `fatal_head_steel_loud.mp3`: efeito de arrancar a cabeça, com ganho e limitador para maior presença; acionado no momento da separação visual.
+- `fatal_head_sparks_combined.mp3`: mix externo de arrancada metálica, faíscas e impacto, com ganho e limitador; acionado no momento da separação visual.
