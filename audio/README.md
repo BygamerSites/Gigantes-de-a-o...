@@ -28,4 +28,4 @@ Os arquivos enviados pelo usuário ficam na raiz como fontes; as versões modifi
 
 As trilhas antigas foram removidas de `audio/`; os quatro arquivos convertidos pelo jogo são as versões `_custom.mp3`.
 
-- `fatal_head_finish_sparks.mp3`, `fatal_arm_finish_sparks.mp3` e `fatal_chest_finish_sparks.mp3`: mixes externos de arrancada/impacto correspondentes, faíscas e Finish Him, com ganho forte e limitador; os três são acionados no momento da separação visual em volume especial.
+- `fatality_full_finish_sparks.mp3`: mix externo único e reforçado usado em todos os fatalitys, com arrancada/impacto, faíscas e Finish Him; acionado no momento da separação visual em volume especial.
