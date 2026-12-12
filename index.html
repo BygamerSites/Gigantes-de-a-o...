@@ -276,7 +276,7 @@ cv.addEventListener('wheel',e=>{cd=Math.max(5,Math.min(16,cd+e.deltaY*.01))});
 function kb(){let tw=0;if(K.KeyQ)tw+=1;if(K.KeyE)tw-=1;return{tw,cr:K.KeyC?.55:tw?.4:0,f:Math.max(-1,Math.min(1,(K.KeyW?1:0)-(K.KeyS?1:0)+MJ.f)),r:Math.max(-1,Math.min(1,(K.KeyD?1:0)-(K.KeyA?1:0)+MJ.r))}}
 function pad(){const g=navigator.getGamepads?navigator.getGamepads():[];for(const p of g)if(p&&p.connected)return p;return null}
 /* Xbox 360 / XInput: A=0 B=1 X=2 Y=3 LB=4 RB=5 LT=6 RT=7 View=8 Menu=9 LS=10 RS=11 D-pad=12..15. Alguns navegadores expõem LT/RT também nos eixos 2/5. */
-function gp(R){const g=pad(),o={tw:0,cr:0,f:0,r:0};if(!g)return o;
+function gp(R){const g=pad(),o={tw:0,cr:0,f:0,r:0};if(!g)return mode==1?kb():o;
  const btn=i=>{const x=g.buttons&&g.buttons[i];return !!(x&&(x.pressed||x.value>.55))};
  const ax=i=>Number.isFinite(g.axes&&g.axes[i])?g.axes[i]:0, dz=v=>Math.abs(v)>.16?v:0;
  const lt=btn(6)||ax(2)>.45, rt=btn(7)||ax(5)>.45;
@@ -446,7 +446,7 @@ document.querySelectorAll('#m0 button').forEach(b=>b.onclick=()=>+b.dataset.m?sc
 function resetBot(R){R.stg=0;if(R.item){ring.add(R.item.m);R.item=null}R.ov=null;R.hr=null;R.hdet=false;R.chest.add(R.head);R.head.position.copy(R.hp0);R.head.rotation.set(0,0,0);R.arms.forEach(A=>{A.det=false;R.chest.add(A.sh);A.sh.position.copy(A.p0);A.el.rotation.set(0,0,0)});R.hp=R.hpm;R.root.position.y=.25}
 function start(){const n=mode==3?4:2,cnt=CFG.map(()=>0);
 ALL.forEach(r=>{resetBot(r);r.ctl=null;r.tt=undefined;r.pp=null;r.root.visible=false});
-ROB=[];for(let s=0;s<n;s++){const c=P[s],r=ALL[c+CFG.length*cnt[c]++];r.tt=mode==3?s>>1:s;r.ctl=s==0?0:s==1&&mode>=2?1:null;r.lb=(s==0?'P1':s==1&&mode>=2?'P2':'CPU')+' · '+r.cfg.n;r.root.visible=true;ROB.push(r)}
+ROB=[];for(let s=0;s<n;s++){const c=P[s],r=ALL[c+CFG.length*cnt[c]++];r.tt=mode==3?s>>1:s;r.ctl=mode==1&&s==0?1:s==0?0:s==1&&mode>=2?1:null;r.lb=(s==0?'P1':s==1&&mode>=2?'P2':'CPU')+' · '+r.cfg.n;r.root.visible=true;ROB.push(r)}
 rw=[0,0];playing=true;fx=null;koT=0;cy=.1;cp=.3;cd=mode==3?11:9;$('res').style.display='none';setPause(false);menu.style.display='none';
 help.innerHTML=HK+(mode>=2?HP:'');help.style.display='block';mkBars();
 MK.forEach((m,i)=>{m.visible=i<n;if(i<n)m.material.color.set(ROB[i].cfg.acc)});newRound()}
