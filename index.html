@@ -274,14 +274,20 @@ cv.addEventListener('wheel',e=>{cd=Math.max(5,Math.min(16,cd+e.deltaY*.01))});
 /* controles: teclado (P1) e gamepad (P2) */
 function kb(){let tw=0;if(K.KeyQ)tw+=1;if(K.KeyE)tw-=1;return{tw,cr:K.KeyC?.55:tw?.4:0,f:Math.max(-1,Math.min(1,(K.KeyW?1:0)-(K.KeyS?1:0)+MJ.f)),r:Math.max(-1,Math.min(1,(K.KeyD?1:0)-(K.KeyA?1:0)+MJ.r))}}
 function pad(){const g=navigator.getGamepads?navigator.getGamepads():[];for(const p of g)if(p&&p.connected)return p;return null}
+/* Xbox 360 / XInput: A=0 B=1 X=2 Y=3 LB=4 RB=5 LT=6 RT=7 View=8 Menu=9 LS=10 RS=11 D-pad=12..15. Alguns navegadores expõem LT/RT também nos eixos 2/5. */
 function gp(R){const g=pad(),o={tw:0,cr:0,f:0,r:0};if(!g)return o;
-const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),dz=v=>Math.abs(v)>.18?v:0;
-if(b(4))o.tw+=1;if(b(5))o.tw-=1;const crh=b(6)||b(0);o.cr=crh?.55:o.tw?.4:0;
-o.f=-dz(g.axes[1])+(b(12)?1:0)-(b(13)?1:0);o.r=dz(g.axes[0])+(b(15)?1:0)-(b(14)?1:0);
-const now=[2,1,7,3].map(b),pv=R.pp||[0,0,0,0];R.pp=now;
-const fire=s=>{if(o.tw)strike(R,'hook',s);else if(crh)strike(R,'high',s);else strike(R,'push',0)};
-if(now[0]&&!pv[0])fire(1);if(now[1]&&!pv[1])fire(-1);if(now[2]&&!pv[2])strike(R,'push',0);if(now[3]&&!pv[3])grab(R,1.9);
-return o}
+ const btn=i=>{const x=g.buttons&&g.buttons[i];return !!(x&&(x.pressed||x.value>.55))};
+ const ax=i=>Number.isFinite(g.axes&&g.axes[i])?g.axes[i]:0, dz=v=>Math.abs(v)>.16?v:0;
+ const lt=btn(6)||ax(2)>.45, rt=btn(7)||ax(5)>.45;
+ if(btn(4))o.tw+=1;if(btn(5))o.tw-=1;
+ const crh=lt||btn(0);o.cr=crh?.55:o.tw?.4:0;
+ let fy=-dz(ax(1)),rx=dz(ax(0));
+ if(btn(12))fy+=1;if(btn(13))fy-=1;if(btn(15))rx+=1;if(btn(14))rx-=1;
+ o.f=Math.max(-1,Math.min(1,fy));o.r=Math.max(-1,Math.min(1,rx));
+ const now=[btn(2),btn(1),rt,btn(3)],pv=R.pp||[0,0,0,0];R.pp=now;
+ const fire=side=>{if(o.tw)strike(R,'hook',side);else if(crh)strike(R,'high',side);else strike(R,'push',0)};
+ if(now[0]&&!pv[0])fire(1);if(now[1]&&!pv[1])fire(-1);if(now[2]&&!pv[2])strike(R,'push',0);if(now[3]&&!pv[3])grab(R,1.9);
+ return o}
 
 /* controles de celular: tela cheia, joystick, botões, giro do aparelho */
 const MJ={f:0,r:0},TC=$('tc'),D2R=Math.PI/180,key=(t,c)=>dispatchEvent(new KeyboardEvent(t,{code:c,bubbles:true}));
