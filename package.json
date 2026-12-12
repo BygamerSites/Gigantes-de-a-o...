@@ -1,0 +1,7 @@
+{
+  "name": "gigantes-de-aco-p2p-signaling",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server/signaling-server.mjs" },
+  "dependencies": { "ws": "^8.18.0" }
+}
