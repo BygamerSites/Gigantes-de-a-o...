@@ -1,19 +1,27 @@
 # Modo online do Gigantes de Aço
 
-O modo online usa **PeerJS/WebRTC**, seguindo a arquitetura do modo online do repositório BedWars. Não existe servidor de jogo próprio: o primeiro jogador que abre a sala é o host e mantém as conexões dos demais jogadores. O host será a autoridade para o estado da partida quando a simulação online for ativada.
+O jogo usa **PeerJS/WebRTC P2P**, seguindo o fluxo de sala pública do modo online de BedWars: o primeiro navegador ocupa o ID público e vira host; o próximo entra como convidado. Também há salas privadas com códigos de quatro letras. O PeerJS Cloud é usado para descoberta e sinalização; não existe um servidor de jogo dedicado.
 
-## Como usar
+## Como jogar
 
-1. Abra o `index.html` publicado em uma página HTTPS.
-2. Clique em **Modo online**.
-3. Clique em **Sala pública**. O primeiro jogador ocupa o ID público e vira o host; os próximos entram na sala pública.
-4. Para convidar jogadores diretamente, o host pode criar uma sala privada e compartilhar o código de quatro letras. Os convidados clicam em **Entrar com código**.
-5. O host escolhe **Contra** (até quatro jogadores) ou **História cooperativa** (dois jogadores), aguarda os jogadores ficarem prontos e inicia.
+1. Abra a página publicada em HTTPS e escolha **Modo online**.
+2. Para jogar com qualquer pessoa que esteja procurando partida, selecione **Sala pública**. O primeiro jogador vira host; o seguinte entra como convidado.
+3. Para convidar alguém, o host cria uma sala privada e compartilha o código de quatro letras; o outro jogador escolhe **Entrar com código**.
+4. O convidado marca **Ficar pronto**. O host inicia o duelo quando os dois jogadores aparecem na sala.
+5. O host controla o robô 1 e o convidado controla o robô 2. O duelo usa uma arena e robôs iguais para os dois navegadores. A revanche permanece na mesma sala; **Sair da sala** encerra a conexão.
 
-## Dependência de rede
+## Sincronização e controles
 
-A partida é P2P entre navegador e navegador, mas o PeerJS Cloud é usado para descoberta/sinalização inicial e para atravessar a conexão WebRTC. Portanto, os jogadores precisam de internet e a rede precisa permitir WSS/WebRTC. Isso não é um servidor dedicado do jogo e nenhum estado da partida é retransmitido por um backend nosso.
+O host mantém a simulação da luta e valida ações recebidas do convidado. O convidado envia seus controles até 30 vezes por segundo; o host retransmite snapshots do estado da luta a aproximadamente 15 vezes por segundo. O resultado, a vida e as transições de round seguem o snapshot do host. A pausa também é solicitada ao host.
 
-## Limitações atuais
+No celular, o joystick movimenta o robô, os dois botões de punho acionam golpes diretamente, e inclinar o aparelho para os lados controla a inclinação/giro equivalente a Q e E. Safari no iOS pode pedir permissão para acesso ao movimento na primeira interação; a tela precisa estar em HTTPS. O vídeo de introdução termina ou é pulado antes de a música do menu iniciar.
 
-O lobby, a criação/entrada de salas, a seleção do modo, o pronto e a autoridade do host já estão preparados. A próxima etapa é ligar todos os inputs e snapshots da luta à camada `GDAOnline.broadcast`, mantendo a simulação offline intacta. O ponto de integração está em `online-client.js`, nos eventos `gda-online-start` e `gda-online-data`.
+## Dependências e limites
+
+A partida é P2P entre navegadores, mas depende da internet, do PeerJS Cloud para sinalização e de a rede permitir WebRTC. O host precisa manter a página aberta durante a partida. Se o host ou a conexão cair, a partida é pausada e é preciso voltar ao lobby; não há recuperação de sessão ou reconexão automática.
+
+O jogo oferece **duelo 1×1** online. História cooperativa e partidas com quatro jogadores não estão implementadas. O host é um dos navegadores participantes, não um árbitro em servidor confiável; o modo é adequado para partidas casuais entre amigos, não para competição ranqueada ou com prêmios.
+
+## Verificações
+
+A verificação do código inclui análise sintática de `online-client.js` e do script principal embutido no `index.html`, além de carregamento local em Chromium headless. A conexão P2P real depende de dois navegadores em redes acessíveis e deve ser testada no endereço HTTPS publicado.
